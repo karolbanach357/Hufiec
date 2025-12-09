@@ -1,0 +1,73 @@
+### --- DRUŻYNY SERVICE (port 8081) ---
+
+### Pobierz wszystkie drużyny
+GET http://localhost:8080/api/druzyny
+Accept: application/json
+
+### Dodaj nową drużynę
+POST http://localhost:8082/api/druzyny
+Content-Type: application/json
+
+{
+  "nazwa": "Zawisza",
+  "numer": 99
+}
+
+### Pobierz drużynę po nazwie
+GET http://localhost:8080/api/druzyny/Orkan
+Accept: application/json
+
+### Usuń drużynę po ID
+DELETE http://localhost:8081/api/druzyny/Orkan
+
+---
+
+### --- HARCERZE SERVICE (port 8082) ---
+
+### Pobierz wszystkich harcerzy
+GET http://localhost:8080/api/harcerze
+Accept: application/json
+
+### Pobierz harcerzy z konkretnej drużyny
+GET http://localhost:8080/api/harcerze/harcerze/druzyna/4bed5728-7606-4314-aaca-5ec7ac586767
+Accept: application/json
+
+### Dodaj nowego harcerza do drużyny
+POST http://localhost:8080/api/harcerze/druzyny/4bed5728-7606-4314-aaca-5ec7ac586767/harcerze
+Content-Type: application/json
+
+{
+  "imie": "Jan",
+  "nazwisko": "Kowalski",
+  "stopien": "HR"
+}
+
+### Usuń harcerza po nazwisku
+DELETE http://localhost:8080/api/harcerze/harcerze/Kowalski
+
+
+### Usuń wszystkich harcerzy z drużyny
+DELETE http://localhost:8080/api/harcerze/harcerze/druzyny/fe6b9be6-ef39-4b8f-9130-a6c78ed476c1
+
+---
+
+### --- GATEWAY (port 8080) ---
+# Jeśli masz skonfigurowane route’y w Spring Cloud Gateway, możesz testować przez bramkę:
+
+### Pobierz wszystkich harcerzy przez gateway
+GET http://localhost:8080/api/harcerze
+Accept: application/json
+
+### Dodaj nowego harcerza przez gateway
+POST http://localhost:8080/api/harcerze/druzyny/62cbbc4f-b15a-4dca-af24-96270516c3a7/harcerze
+Content-Type: application/json
+
+{
+  "imie": "Adam",
+  "nazwisko": "Nowak",
+  "stopien": "HO"
+}
+
+### Pobierz wszystkie drużyny przez gateway
+GET http://localhost:8080/api/druzyny
+Accept: application/json
